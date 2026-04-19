@@ -1,0 +1,41 @@
+---------------------------------------
+BAG TEST SUITE
+---------------------------------------
+Diagnostic mode: stdout mirrored to log.txt
+No user input required
+--- empty state ---
+[PASS] size() returns 0
+[PASS] uniqueCount() returns 0
+[PASS] empty() returns true
+[PASS] operator!() returns true
+--- add and read ---
+[PASS] count() counts duplicates
+[PASS] operator[] returns count
+[PASS] size() reflects total elements
+[PASS] uniqueCount() reflects distinct elements
+--- remove and update ---
+[PASS] remove() decrements count
+[PASS] remove() rejects invalid count
+[PASS] update() transfers elements
+[PASS] update() removes old value
+[PASS] update() throws for missing value
+--- copy and assignment ---
+[PASS] copy constructor does deep copy
+[PASS] operator= does deep copy
+--- comparisons ---
+[PASS] operator== ignores insertion order
+[PASS] operator< compares by total size
+[PASS] operator!= detects content difference
+--- stats and exceptions ---
+[PASS] min() returns smallest element
+[PASS] max() returns largest element
+[PASS] operator*= updates to new value
+[PASS] operator*= removes old value
+[PASS] operator*= throws on missing value
+[PASS] clear() empties all elements
+[PASS] min() throws on empty bag
+[PASS] max() throws on empty bag
+---------------------------------------
+Passed 26 / 26 tests
+Failed 0 / 26 tests
+---------------------------------------

@@ -1,0 +1,74 @@
+# compiler and flags
+CXX = g++
+CXXFLAGS = -std=c++11 -Wall -Wextra -pedantic
+
+# disable built-in rules
+.SUFFIXES:
+
+# platform-specific executable and run command
+ifeq ($(OS),Windows_NT)
+EXEEXT = .exe
+RUN =
+CLEAN_CMD = cmd /c del /Q Bag.o demo.o test.o demo.exe test.exe demo test log.txt 2>nul
+else
+EXEEXT =
+RUN = ./
+CLEAN_CMD = rm -f Bag.o demo.o test.o demo.exe test.exe demo test log.txt
+endif
+
+# target executable names
+DEMO = demo$(EXEEXT)
+TEST = test$(EXEEXT)
+
+# object files
+BAG_OBJ = Bag.o
+DEMO_OBJ = demo.o
+TEST_OBJ = test.o
+
+# default target: build everything
+all: $(DEMO) $(TEST)
+
+# short aliases
+build: all
+
+demo: $(DEMO)
+
+test: $(TEST)
+
+run: run-demo
+
+# build the bag module (.o from .h and .cpp)
+Bag.o: Bag.cpp Bag.h
+	$(CXX) $(CXXFLAGS) -c Bag.cpp -o Bag.o
+
+# build demo executable
+$(DEMO): demo.o Bag.o
+	$(CXX) $(CXXFLAGS) demo.o Bag.o -o $(DEMO)
+
+demo.o: demo.cpp Bag.h
+	$(CXX) $(CXXFLAGS) -c demo.cpp -o demo.o
+
+# build test executable
+$(TEST): test.o Bag.o
+	$(CXX) $(CXXFLAGS) test.o Bag.o -o $(TEST)
+
+test.o: test.cpp Bag.h
+	$(CXX) $(CXXFLAGS) -c test.cpp -o test.o
+
+# run demo
+run-demo: $(DEMO)
+	$(RUN)$(DEMO)
+
+# run test (generates log.txt)
+run-test: $(TEST)
+	$(RUN)$(TEST)
+
+# clean all generated files
+clean:
+	$(CLEAN_CMD)
+
+# rebuild from scratch
+rebuild: clean all
+
+# phony targets (not actual files)
+.PHONY: all build demo test run run-demo run-test clean rebuild
